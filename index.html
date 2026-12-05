@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RoadWatch helps communities report road damage and follow repair progress.">
+  <title>RoadWatch — Better Roads, Safer Journeys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement"><span class="pulse"></span> COMMUNITY-POWERED ROAD SAFETY <span class="announcement-right">A small report can make a big difference.</span></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="RoadWatch home">
+      <span class="brand-mark"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M14 5h16l10 34H4L14 5Z" fill="currentColor"/><path d="M21 10h3l-1 7h-3l1-7Zm-2 12h3l-1 7h-3l1-7Z" fill="#fff"/><path d="m8 34 5-17m18 17-5-17" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span>Road<span class="brand-accent">Watch</span><small>BETTER ROADS. SAFER JOURNEYS.</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#how" class="nav-link">How it works</a>
+      <a href="#reports" class="nav-link">Explore reports</a>
+      <a href="#about" class="nav-link">About</a>
+      <button class="btn btn-small btn-primary" data-open-report>＋ Report a road issue</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow"><span>✦</span> YOUR CITY. YOUR VOICE. YOUR ROADS.</div>
+        <h1>Better roads start<br>with <span>one report.</span></h1>
+        <p class="hero-copy">Spot a pothole or damaged road? Let your community know. Report the issue, follow its progress, and help make every journey safer.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-large" data-open-report>Report a road issue <span>↗</span></button>
+          <a class="btn btn-outline btn-large" href="#reports">Explore reports <span>↓</span></a>
+        </div>
+        <div class="trust-row"><div class="avatar-stack"><i>R</i><i>A</i><i>K</i><i>+</i></div><span><strong>Community powered</strong><br>Every report helps build safer streets.</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image" role="img" aria-label="City road with trees and buildings"></div>
+        <div class="image-tag"><span class="tag-icon">⌖</span><span><strong>See it. Report it.</strong><small>Help improve your neighbourhood</small></span></div>
+        <div class="floating-card"><span class="float-icon">✓</span><span><strong>Every voice counts</strong><small>Track reports transparently</small></span></div>
+        <div class="hero-dots"></div>
+      </div>
+    </section>
+
+    <section class="stats-wrap" aria-label="RoadWatch statistics">
+      <div class="stat"><span class="stat-icon orange">◎</span><div><strong id="statTotal">0</strong><small>Community reports</small></div></div>
+      <div class="stat"><span class="stat-icon green">✓</span><div><strong id="statFixed">0</strong><small>Issues resolved</small></div></div>
+      <div class="stat"><span class="stat-icon blue">◷</span><div><strong id="statPending">0</strong><small>Being reviewed</small></div></div>
+      <div class="stat stat-note"><strong>Safer streets are a team effort.</strong><small>Thanks for looking out for your community.</small></div>
+    </section>
+
+    <section class="section how-section" id="how">
+      <div class="section-heading">
+        <div><div class="eyebrow">SIMPLE AS 1–2–3</div><h2>Make your report<br><span>count.</span></h2></div>
+        <p>No complicated process. Share what you noticed and help the right people understand where attention is needed.</p>
+      </div>
+      <div class="steps">
+        <article class="step-card"><div class="step-number">01</div><div class="step-illustration photo-one" role="img" aria-label="Road inspection"></div><h3>Spot an issue</h3><p>Notice a pothole, cracked road, or damaged street? Take a photo if it is safe to do so.</p></article>
+        <article class="step-card"><div class="step-number">02</div><div class="step-illustration photo-two" role="img" aria-label="Person using a phone"></div><h3>Send a report</h3><p>Add the location, choose the issue type, and tell us a little about what you found.</p></article>
+        <article class="step-card"><div class="step-number">03</div><div class="step-illustration photo-three" role="img" aria-label="Well maintained road"></div><h3>Follow progress</h3><p>Check the report board to see whether an issue is new, in progress, or resolved.</p></article>
+      </div>
+    </section>
+
+    <section class="section reports-section" id="reports">
+      <div class="section-heading reports-heading">
+        <div><div class="eyebrow">FROM YOUR COMMUNITY</div><h2>Road issues <span>near you.</span></h2></div>
+        <button class="btn btn-primary" data-open-report>＋ Add a report</button>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by area or issue..." aria-label="Search reports"></label>
+        <div class="filter-group" role="group" aria-label="Filter reports">
+          <button class="filter active" data-filter="All">All reports</button>
+          <button class="filter" data-filter="Reported">Reported</button>
+          <button class="filter" data-filter="In progress">In progress</button>
+          <button class="filter" data-filter="Resolved">Resolved</button>
+        </div>
+      </div>
+      <div class="report-grid" id="reportGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><div>⌕</div><h3>No reports found</h3><p>Try another search or add the first report for this area.</p><button class="btn btn-primary" data-open-report>Report an issue</button></div>
+      <p class="demo-note">Demo project: reports are saved only in this browser on this device.</p>
+    </section>
+
+    <section class="cta-section" id="about">
+      <div class="cta-copy"><div class="eyebrow light">LET'S MAKE A DIFFERENCE</div><h2>Your street matters.<br><span>Speak up for it.</span></h2><p>One clear report can help bring attention to a problem. Be a part of a safer, smoother community.</p><button class="btn btn-white btn-large" data-open-report>Make a report <span>↗</span></button></div>
+      <div class="cta-art" role="img" aria-label="Aerial view of a road through a green neighbourhood"></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M14 5h16l10 34H4L14 5Z" fill="currentColor"/><path d="M21 10h3l-1 7h-3l1-7Zm-2 12h3l-1 7h-3l1-7Z" fill="#fff"/></svg></span><span>Road<span class="brand-accent">Watch</span><small>BETTER ROADS. SAFER JOURNEYS.</small></span></a><p>Built for communities that care about safer roads.</p><span>© 2026 RoadWatch · Student project demo</span></footer>
+
+  <dialog class="modal" id="reportDialog">
+    <form id="reportForm" method="dialog">
+      <div class="modal-top"><div><div class="eyebrow">HELP IMPROVE YOUR AREA</div><h2>Report a road issue</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Close">×</button></div>
+      <p class="modal-intro">Share a few details. Please only take photos or submit a report from a safe place.</p>
+      <label class="field">Issue type<select name="type" required><option value="">Choose an issue</option><option>Pothole</option><option>Cracked road</option><option>Waterlogging</option><option>Broken footpath</option><option>Other</option></select></label>
+      <label class="field">Area / street name<input name="area" required maxlength="80" placeholder="e.g. Model Town, Main Road"></label>
+      <label class="field">Description<textarea name="description" required maxlength="300" rows="3" placeholder="Briefly describe what you noticed..."></textarea></label>
+      <label class="field">Photo (optional)<input name="photo" type="file" accept="image/*"></label>
+      <div class="form-error" id="formError" role="alert"></div>
+      <button class="btn btn-primary btn-large submit-btn" type="submit">Submit report <span>↗</span></button>
+      <p class="privacy-note">Your demo report stays in this browser. Do not include personal or sensitive information.</p>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
